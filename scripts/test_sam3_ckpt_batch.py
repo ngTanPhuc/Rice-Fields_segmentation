@@ -110,7 +110,7 @@ def main() -> None:
     overlay_dir = output_dir / "overlays"
     metrics_csv_path = output_dir / "metrics.csv"
 
-    images, anns_by_image_id = load_test_annotations(data_root / "annotations" / "train.json")
+    images, anns_by_image_id = load_test_annotations(data_root / "annotations" / "test.json")
     if not images:
         raise RuntimeError(f"No test images found in {data_root / 'annotations' / 'test.json'}")
 

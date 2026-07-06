@@ -172,10 +172,10 @@ scratch:
   val_norm_mean: [0.5, 0.5, 0.5]
   val_norm_std: [0.5, 0.5, 0.5]
 
-  train_batch_size: 4
+  train_batch_size: 2
   val_batch_size: 1
-  num_train_workers: 8
-  num_val_workers: 4
+  num_train_workers: 2
+  num_val_workers: 2
 
   # Small filtered dataset: one epoch is one pass over the 56 training images.
   # Increase max_data_epochs after a smoke test succeeds.

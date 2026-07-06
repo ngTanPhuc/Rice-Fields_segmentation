@@ -1,5 +1,5 @@
 # !!! DO NOT run this script directly. It is meant to be imported and used by the config file (e.g., configs/sam3/lpbd_ftw.yaml).
-# So after you clone the SAM 3 repo, copy this file into the `externals/sam3/sam3/model_builder.py` file, and then reference the `build_lpbd_sam3_image_model` function in your config file.
+# So after you clone the SAM 3 repo, copy this file into the `external/sam3/sam3/model_builder.py` file, and then reference the `build_lpbd_sam3_image_model` function in your config file.
 
 from sam3.model_builder import build_sam3_image_model as _build_sam3_image_model
 
