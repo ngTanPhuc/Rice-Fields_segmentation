@@ -92,17 +92,6 @@ models/pretrained/sam3/           # SAM 3 pretrained model files from Kaggle
 
 These folders are intentionally ignored by Git because they contain large artifacts.
 
-## Notebook Usage
-
-Start Jupyter from the activated environment:
-
-```bash
-python -m ipykernel install --user --name lpbd --display-name "Python (LPBD)"
-jupyter notebook
-```
-
-Then open notebooks from the `notebooks/` directory and select the `Python (LPBD)` kernel.
-
 ## Artifact Policy
 
 Do not commit datasets, checkpoints, or generated experiment artifacts to Git. The `.gitignore` keeps these paths local:
@@ -125,7 +114,7 @@ If a new dataset or model is added, upload it to Kaggle and update `scripts/down
 This project is intended to evaluate:
 
 - SAM 3
-- YOLO26-seg
+- SAM ViT-H
 - FTW baseline model
 
 ## SAM 3
@@ -156,114 +145,6 @@ The current config assumes the filtered `<=200` parcels per image dataset:
 train: 56 images, 9311 annotations
 val:   16 images, 2434 annotations
 test:  3 images, 438 annotations
-```
-
-### Train SAM 3 On Kaggle
-
-The GitHub repo does not include `data/`, `models/`, or `external/sam3/`. On Kaggle, you must recreate or attach these artifacts before training.
-
-Recommended Kaggle setup:
-
-1. Create a Kaggle Notebook with GPU enabled.
-2. Attach the LPBD raw dataset Kaggle Dataset.
-3. Attach the SAM 3 pretrained checkpoint Kaggle Dataset.
-4. Clone this repo into `/kaggle/working`.
-5. Clone the SAM 3 repo into `external/sam3`.
-6. Prepare the filtered SAM 3 dataset.
-7. Copy the LPBD config into SAM 3's Hydra config folder.
-8. Launch training.
-
-Example Kaggle commands:
-
-```bash
-cd /kaggle/working
-git clone https://github.com/ngTanPhuc/LPBD.git
-cd LPBD
-
-pip install --upgrade pip
-pip install -r requirements.txt
-
-git clone https://github.com/facebookresearch/sam3.git external/sam3
-pip install -e "external/sam3[train]"
-```
-
-Kaggle mounts attached datasets under `/kaggle/input`. Check the exact folder names first:
-
-```bash
-find /kaggle/input -maxdepth 3 -type d
-```
-
-Copy or arrange the raw FTW Vietnam dataset so this path exists:
-
-```text
-data/raw/FTW_Vietnam/
-```
-
-For example, if Kaggle mounts the raw dataset at `/kaggle/input/land-parcel-boundary-delineation/FTW_Vietnam`, run:
-
-```bash
-mkdir -p data/raw
-cp -r /kaggle/input/land-parcel-boundary-delineation/FTW_Vietnam data/raw/FTW_Vietnam
-```
-
-Prepare the filtered SAM 3 dataset:
-
-```bash
-python scripts/prepare_sam3_ftw_dataset.py --clean-output --overwrite
-```
-
-This creates:
-
-```text
-data/processed/sam3_ftw/
-```
-
-The config expects the SAM 3 checkpoint at:
-
-```text
-models/pretrained/sam3/sam3.pt
-```
-
-If you used `scripts/download_artifacts.sh`, verify the checkpoint exists:
-
-```bash
-find models/pretrained/sam3 -name "sam3.pt"
-```
-
-If you attached the SAM 3 checkpoint as a separate Kaggle Dataset instead of using the script, find its mounted path:
-
-```bash
-find /kaggle/input -name "sam3.pt"
-```
-
-Then copy it into the repo checkpoint folder:
-
-```bash
-mkdir -p models/pretrained/sam3
-cp /kaggle/input/YOUR_SAM3_DATASET/sam3.pt models/pretrained/sam3/sam3.pt
-```
-
-Copy the config into SAM 3's config folder:
-
-```bash
-cp configs/sam3/lpbd_ftw.yaml external/sam3/sam3/train/configs/lpbd_ftw.yaml
-```
-
-Train from the SAM 3 repo:
-
-```bash
-cd external/sam3
-
-python sam3/train/train.py \
-  -c configs/lpbd_ftw.yaml \
-  --use-cluster 0 \
-  --num-gpus 1
-```
-
-Training outputs will be written to:
-
-```text
-/kaggle/working/LPBD/experiments/sam3_ftw_le200_full_finetune/
 ```
 
 ### SAM 3 Config Notes

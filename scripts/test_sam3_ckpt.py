@@ -7,18 +7,17 @@ import torch
 import torch.nn.functional as F
 from PIL import Image, ImageDraw
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SAM3_ROOT = PROJECT_ROOT / "external" / "sam3"
+from configs.paths import SAM3_BASE_CKPT, SAM3_ROOT
 
 sys.path.insert(0, str(SAM3_ROOT))
 
-from sam3.model.data_misc import (  # noqa: E402
+from sam3.model.data_misc import (
     BatchedDatapoint,
     BatchedFindTarget,
     BatchedInferenceMetadata,
     FindStage,
 )
-from sam3.model_builder_lpbd import build_lpbd_sam3_image_model  # noqa: E402
+from sam3.model_builder_lpbd import build_lpbd_sam3_image_model
 
 RESOLUTION = 1008
 TEXT_PROMPT = "agricultural field"
@@ -69,7 +68,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_model(ckpt_path: Path, device: str) -> torch.nn.Module:
-    base_ckpt_path = PROJECT_ROOT / "models" / "pretrained" / "sam3" / "sam3.pt"
+    base_ckpt_path = SAM3_BASE_CKPT
     bpe_path = SAM3_ROOT / "sam3" / "assets" / "bpe_simple_vocab_16e6.txt.gz"
 
     if not ckpt_path.is_file():

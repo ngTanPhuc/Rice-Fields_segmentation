@@ -6,14 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SRC_ROOT = PROJECT_ROOT / "src"
-DEFAULT_DATA_ROOT = PROJECT_ROOT / "data" / "processed" / "sam3_ftw"
-DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "outputs" / "sam3_ftw_testset_eval"
-
-import sys
-
-sys.path.insert(0, str(SRC_ROOT))
+from configs.paths import SAM3_DATA, DEFAULT_OUTPUT_DIR
 
 from test_sam3_ckpt import load_model, preprocess_image, run_inference, visualize
 from lpbd.utils.metrics import calculate_field_iou, calculate_field_recall
@@ -31,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--data-root",
-        default=DEFAULT_DATA_ROOT,
+        default=SAM3_DATA,
         type=Path,
         help="sam3_ftw data root containing images/test and annotations/test.json",
     )
